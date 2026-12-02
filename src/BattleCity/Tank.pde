@@ -44,14 +44,19 @@ class Tank {
         // these variables decide where to check, right now it currently checks within the area of the tank.
         
          // checks middle top of tank            || checks middle bottom
-           int topX = int(nx + w/2) / TILE_SIZE;    int bottomX = int(nx + w/2) / TILE_SIZE;
-           int topY = int(ny) / TILE_SIZE;          int bottomY = int(ny + h - 1) / TILE_SIZE;
+           int topX = floor((nx + w/2) / TILE_SIZE);    int bottomX = floor((nx + w/2) / TILE_SIZE);
+           int topY = floor((ny) / TILE_SIZE);          int bottomY = floor((ny + h - 1) / TILE_SIZE);
          
          // checks middle left                   || checks middle right
-           int leftX = int(nx) / TILE_SIZE;         int rightX = int(nx + w - 1) / TILE_SIZE;
-           int leftY = int(ny + h/2) / TILE_SIZE;   int rightY = int(ny + h/2) / TILE_SIZE;
-           
-          //ellipse(topX, topY, 10, 10);
+           int leftX = floor((nx) / TILE_SIZE);         int rightX = floor((nx + w - 1) / TILE_SIZE);
+           int leftY = floor((ny + h/2) / TILE_SIZE);   int rightY = floor((ny + h/2) / TILE_SIZE);
+          stroke(1);
+          
+          ellipse(nx+w/2, ny, 15, 10);
+          ellipse(nx+w/2, ny+h-1, 20, 10);
+          
+          ellipse(nx, ny+h/2, 10, 25);
+          ellipse(nx+w-1, ny+h/2, 10, 30);
           
           // now that we have positions to check, we can check them, using the function getTile()
           
@@ -59,5 +64,5 @@ class Tank {
           tileU = map.getTile(topX, topY);    tileB = map.getTile(bottomX, bottomY);
         // sides of the tank.
           tileL = map.getTile(leftX, leftY);  tileR = map.getTile(rightX, rightY);
-       }
+   }
 }
