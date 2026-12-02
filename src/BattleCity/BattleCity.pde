@@ -5,7 +5,7 @@
 final int GRID_ROWS = 15;  final int GRID_COLS = 15; 
             final int TILE_SIZE = 30; 
             
-//Tank[] nums = new Tank[32];
+
 
 // Game States
 
@@ -32,6 +32,7 @@ GameMap map;
 
 void setup() {
   size(453, 453);
+
   frameRate(60);
   background(0);
   brickImg = loadImage("Brick.png");
@@ -45,17 +46,17 @@ void setup() {
   map = new GameMap();
   player = new Tank(3* TILE_SIZE, 3* TILE_SIZE, false);
   
-  map.setTile(2, 5, 0);
-  map.setTile(2, 6, 1);
-  map.setTile(2, 7, 2);
-  map.setTile(2, 8, 3);
-  map.setTile(2, 9, 4);
-  map.setTile(2, 10, 5);
+  map.setTile(1, 2, 0);
+  map.setTile(1, 3, 1);
+  map.setTile(1, 4, 2);
+  map.setTile(1, 5, 3);
+  map.setTile(1, 6, 4);
+  map.setTile(1, 7, 5);
 }
 
 void draw() {
    map.display();
-   //for (int i=0; i<32; i++) {nums[i] = new Tank(0+i*16,0+i*16,false); nums[i].display();}
+   
    player.update();
    player.display();
    
