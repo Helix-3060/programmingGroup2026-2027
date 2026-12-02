@@ -44,6 +44,10 @@ void setup() {
   eagleImg = loadImage("GoldenEagle.png");
   playerImg = loadImage("PlayerTank.png");
   enemyBasicImg = loadImage("EnemyBasicTank.png");
+
+//stephen ------------
+gameScreen = new StartScreen(); // create
+//--------------------
   
   map = new GameMap();
   player = new Tank(3* TILE_SIZE, 3* TILE_SIZE, false);
