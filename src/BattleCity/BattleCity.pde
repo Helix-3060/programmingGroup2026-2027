@@ -61,7 +61,18 @@ gameScreen = new StartScreen(); // create
 }
 
 void draw() {
-   map.display();
+//stephen--------
+background(23, 57, 82);
+  
+  // this draws witch screen is in effect
+  gameScreen.display(score);
+  
+  // we put active gameplay loops here
+  if (gameScreen.screen == 'p') {
+    // such as: move player, check collisions, update score yada yada
+  }
+//---------------
+map.display();
    
    player.update();
    player.display();
