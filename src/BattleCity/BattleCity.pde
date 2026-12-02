@@ -1,7 +1,9 @@
 // --- BATTLE CITY ENGINE (Main Tab) ---
 // Bradley
-
-
+//stephen ---------------
+StartScreen gameScreen;
+int score = 0;
+//-----------------------
 final int GRID_ROWS = 15;  final int GRID_COLS = 15; 
             final int TILE_SIZE = 30; 
             
