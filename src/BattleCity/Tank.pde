@@ -39,30 +39,25 @@ class Tank {
   }
   void display() {image(playerImg,x,y, w,h); }
   
-  void collision(float nx, float ny) {// the if statements here are simply for debugging use if the collisons are wrong
-         // checks top of tank
-           int topX = int(nx + w/2) / TILE_SIZE; 
-           int topY = int(ny) / TILE_SIZE; 
-           tileU = map.getTile(topX, topY);
-         //if (topX != lastTopX || topY != -1) {if (lastTopX != -1) {map.setTile(lastTopX, lastTopY, 0);}map.setTile(topX, topY, 1); lastTopX = topX; lastTopY = topY;}
+  void collision(float nx, float ny) {
+  
+        // these variables decide where to check, right now it currently checks within the area of the tank.
+        
+         // checks middle top of tank            || checks middle bottom
+           int topX = int(nx + w/2) / TILE_SIZE;    int bottomX = int(nx + w/2) / TILE_SIZE;
+           int topY = int(ny) / TILE_SIZE;          int bottomY = int(ny + h - 1) / TILE_SIZE;
          
-         // checks bottom
-           int bottomX = int(nx + w/2) / TILE_SIZE;
-           int bottomY = int(ny + h - 1) / TILE_SIZE;
-           tileB = map.getTile(bottomX, bottomY);
-         //if (bottomX != lastBottomX || bottomY != -1) {if (lastBottomX != -1) {map.setTile(lastBottomX, lastBottomY, 0);}map.setTile(bottomX, bottomY, 1); lastBottomX = bottomX; lastBottomY = bottomY;}
-         
-         // checks left
-           int leftX = int(nx) / TILE_SIZE;
-           int leftY = int(ny + h/2) / TILE_SIZE;
-           tileL = map.getTile(leftX, leftY);
-         //if (leftX != lastLeftX || leftY != lastLeftY) {if (leftY != -1) {map.setTile(lastLeftX, lastLeftY, 0);}map.setTile(leftX, leftY, 1); lastLeftX = leftX; lastLeftY = leftY;}
-         
-         // checks right
-           int rightX = int(nx + w - 1) / TILE_SIZE;
-           int rightY = int(ny + h/2) / TILE_SIZE;
-           tileR = map.getTile(rightX, rightY);
-         //if (rightX != lastRightX || rightY != lastRightY) {if (lastRightY != -1) {map.setTile(lastRightX, lastRightY, 0);}map.setTile(rightX, rightY, 1); lastRightX = rightX; lastRightY = rightY;}
-         
-                }
+         // checks middle left                   || checks middle right
+           int leftX = int(nx) / TILE_SIZE;         int rightX = int(nx + w - 1) / TILE_SIZE;
+           int leftY = int(ny + h/2) / TILE_SIZE;   int rightY = int(ny + h/2) / TILE_SIZE;
+           
+          //ellipse(topX, topY, 10, 10);
+          
+          // now that we have positions to check, we can check them, using the function getTile()
+          
+        // top and bottom of tank.
+          tileU = map.getTile(topX, topY);    tileB = map.getTile(bottomX, bottomY);
+        // sides of the tank.
+          tileL = map.getTile(leftX, leftY);  tileR = map.getTile(rightX, rightY);
+       }
 }
