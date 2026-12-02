@@ -7,7 +7,7 @@ class StartScreen {
     screen = 's'; // please dont change this this is so it starts on this
   }
 
-  void display(int score) {
+  void display(int scoreg) {
     fill(255);
     textSize(20);
 
@@ -31,21 +31,21 @@ class StartScreen {
     text("Press SPACE to start", 30, 50);
   }
 
-  void drawPlay(int score) {
+  void drawPlay(int scoreg) {
     text("Playing", 30, 50);
     drawScorePanel(score);
   }
 
-  void drawScorePanel(int score) {
-    text("Score: " + score, 30, 85);
+  void drawScorePanel(int scoreg) {
+    text("Score: " + scoreg, 30, 85);
   }
 
   void drawGameOver(int score) {
-    text("Game Over. Final score: " + score, 30, 50);
+    text("Game Over. Final score: " + scoreg, 30, 50);
   }
 
   void drawWin(int score) {
-    text("You win! Final score: " + score, 30, 50);
+    text("You win! Final score: " + scoreg, 30, 50);
   }
 
   
