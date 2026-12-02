@@ -84,6 +84,23 @@ void keyPressed() {
   if (keyCode == DOWN) {keyDown = true;}
   if (keyCode == LEFT) {keyLeft = true;}
   if (keyCode == RIGHT) {keyRight = true;}
+
+//stephen--------
+// this lets the class switch whitch screen via a key update thing
+  gameScreen.handleKeyPressed();
+  
+  // da controls for screen transistions 
+  if (gameScreen.screen == 'p') {
+    if (key == 'g') gameScreen.screen = 'g'; // Press 'g' to test Game Over
+    if (key == ';') gameScreen.screen = ';'; // Press ';' to test Win
+    if (keyCode == UP) score += 10;          // Press UP arrow to add points
+  }
+  
+  // dis restets the score when pressing "r" or "R" but it dont work right now 
+  if (gameScreen.screen == 's') {
+    score = 0;
+  }
+//--------------
 }
 
 void keyReleased() {
