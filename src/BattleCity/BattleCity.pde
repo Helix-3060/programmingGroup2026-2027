@@ -2,7 +2,7 @@
 // Bradley
 //stephen ---------------
 StartScreen gameScreen;
-int score = 0;
+int scoreg = 0;
 //-----------------------
 final int GRID_ROWS = 15;  final int GRID_COLS = 15; 
             final int TILE_SIZE = 30; 
@@ -98,7 +98,7 @@ void keyPressed() {
   
   // dis restets the score when pressing "r" or "R" but it dont work right now 
   if (gameScreen.screen == 's') {
-    score = 0;
+    scoreg = 0;
   }
 //--------------
 }
