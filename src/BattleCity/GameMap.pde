@@ -19,21 +19,96 @@ class GameMap {
     }
   }
   void display() {
-    for (int r = 0; r < grid.length; r++) {for (int c = 0; c < grid.length; c++) {
-      //noStroke();
+    for (int r = 0; r < grid.length; r++) {for (int c = 0; c < grid[r].length; c++) {
+      noStroke();
       if (grid[r][c] == 0) {fill(255); rect(c * cellSize, r * cellSize, cellSize, cellSize);}  /* empty tile */ if (grid[r][c] == 1) {image(brickImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* brick tile */
       if (grid[r][c] == 2) {image(metalImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* steel tile */ if (grid[r][c] == 3) {image(eagleImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* eagle tile */
       if (grid[r][c] == 4) {image(grassImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* tile bush */  if (grid[r][c] == 5) {image(waterImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* tile water */}}
-  }
+      firstMap();
+}
   
-  int getTile(int x, int y) {if (grid[y][x] == 1) {/*println("brick tile at ", x, "," ,y);*/      tileType = TILE_BRICK; return tileType;} 
-                              else if (grid[y][x] == 2) {/*println("steel tile at", x, ",", y);*/ tileType = TILE_STEEL; return tileType;}
-                              else if (grid[y][x] == 3) {/*println("eagle tile at", x, ",", y);*/ tileType = TILE_EAGLE; return tileType;}
-                              else if (grid[y][x] == 4) {/*println(" bush tile at", x, "," ,y);*/ tileType = TILE_BUSH; return tileType;}
-                              else if (grid[y][x] == 5) {/*println("water tile at", x, "," ,y);*/ tileType = TILE_WATER; return tileType;}
-                              else {tileType = TILE_EMPTY; return tileType;}
-                            }
+  int getTile(int x, int y) {
+    if (x < 0 || x >= GRID_COLS || y < 0 || y >= GRID_ROWS) {tileType = TILE_STEEL; return tileType;}
+    else if (grid[y][x] == 1) {/*println("brick tile at ", x, "," ,y);*/tileType = TILE_BRICK; return tileType;} 
+    else if (grid[y][x] == 2) {/*println("steel tile at", x, ",", y);*/ tileType = TILE_STEEL; return tileType;}
+    else if (grid[y][x] == 3) {/*println("eagle tile at", x, ",", y);*/ tileType = TILE_EAGLE; return tileType;}
+    else if (grid[y][x] == 4) {/*println(" bush tile at", x, "," ,y);*/ tileType = TILE_BUSH; return tileType;}
+    else if (grid[y][x] == 5) {/*println("water tile at", x, "," ,y);*/ tileType = TILE_WATER; return tileType;}
+    else {tileType = TILE_EMPTY; return tileType;}
+              
+   }
                             
 
-  
+  void firstMap() {
+      // eagle
+      map.setTile(6, 12, 3);
+      
+      // eagle defense
+      map.setTile(5, 12, 1);
+      map.setTile(7, 12, 1);
+      map.setTile(6, 11, 1);
+      // obscurities
+      map.setTile(6, 6, 2);
+      map.setTile(3, 6, 5);
+      map.setTile(9, 6, 5);
+      // map
+      map.setTile(1, 1, 1);
+      map.setTile(2, 1, 1);
+      map.setTile(4, 1, 1);
+      map.setTile(5, 1, 1);
+      map.setTile(7, 1, 1);
+      map.setTile(8, 1, 1);
+      map.setTile(10, 1, 1);
+      map.setTile(11, 1, 1);
+      map.setTile(13, 1, 1);
+      
+      map.setTile(1, 3, 1);
+      map.setTile(2, 3, 1);
+      map.setTile(4, 3, 1);
+      map.setTile(5, 3, 1);
+      map.setTile(7, 3, 1);
+      map.setTile(8, 3, 1);
+      map.setTile(10, 3, 1);
+      map.setTile(11, 3, 1);
+      map.setTile(13, 3, 1);
+      
+      map.setTile(1, 5, 1);
+      map.setTile(2, 5, 1);
+      map.setTile(4, 5, 1);
+      map.setTile(5, 5, 1);
+      map.setTile(7, 5, 1);
+      map.setTile(8, 5, 1);
+      map.setTile(10, 5, 1);
+      map.setTile(11, 5, 1);
+      map.setTile(13, 5, 1);
+      
+      map.setTile(1, 7, 1);
+      map.setTile(2, 7, 1);
+      map.setTile(4, 7, 1);
+      map.setTile(5, 7, 1);
+      map.setTile(7, 7, 1);
+      map.setTile(8, 7, 1);
+      map.setTile(10, 7, 1);
+      map.setTile(11, 7, 1);
+      map.setTile(13, 7, 1);
+      
+      map.setTile(1, 9, 1);
+      map.setTile(2, 9, 4);
+      map.setTile(3, 9, 4);
+      map.setTile(4, 9, 1);
+      map.setTile(5, 9, 1);
+      map.setTile(7, 9, 1);
+      map.setTile(8, 9, 1);
+     map.setTile(10, 9, 1);
+     map.setTile(11, 9, 1);  
+     map.setTile(13, 9, 1);
+     
+      map.setTile(1, 11, 1);
+      map.setTile(2, 11, 1);
+      map.setTile(5, 11, 1);
+      map.setTile(7, 11, 1);
+     map.setTile(10, 11, 1);
+     map.setTile(11, 11, 1);  
+     map.setTile(13, 11, 1);
+  }
 }
