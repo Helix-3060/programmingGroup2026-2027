@@ -6,6 +6,7 @@ class GameMap {
   final int TILE_EMPTY = 0;  final int TILE_BRICK = 1;
   final int TILE_STEEL = 2;  final int TILE_EAGLE = 3;
   final int TILE_BUSH = 4;   final int TILE_WATER = 5;
+  final int TILE_LAVA = 6;
   
   int[][] grid;
   int cellSize = TILE_SIZE;
@@ -23,8 +24,9 @@ class GameMap {
       noStroke();
       if (grid[r][c] == 0) {fill(255); rect(c * cellSize, r * cellSize, cellSize, cellSize);}  /* empty tile */ if (grid[r][c] == 1) {image(brickImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* brick tile */
       if (grid[r][c] == 2) {image(metalImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* steel tile */ if (grid[r][c] == 3) {image(eagleImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* eagle tile */
-      if (grid[r][c] == 4) {image(grassImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* tile bush */  if (grid[r][c] == 5) {image(waterImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* tile water */}}
-      firstMap();
+      if (grid[r][c] == 4) {image(grassImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* tile bush */  if (grid[r][c] == 5) {image(waterImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* tile water */
+      if (grid[r][c] == 6) {fill(239, 55, 45);rect(c*cellSize, r*cellSize, cellSize, cellSize);}/* lava tile */                                                                               }}
+      
 }
   
   int getTile(int x, int y) {
@@ -34,6 +36,7 @@ class GameMap {
     else if (grid[y][x] == 3) {/*println("eagle tile at", x, ",", y);*/ tileType = TILE_EAGLE; return tileType;}
     else if (grid[y][x] == 4) {/*println(" bush tile at", x, "," ,y);*/ tileType = TILE_BUSH; return tileType;}
     else if (grid[y][x] == 5) {/*println("water tile at", x, "," ,y);*/ tileType = TILE_WATER; return tileType;}
+    else if (grid[y][x] == 6) {tileType = TILE_LAVA; return tileType;}
     else {tileType = TILE_EMPTY; return tileType;}
               
    }
@@ -47,10 +50,13 @@ class GameMap {
       map.setTile(5, 12, 1);
       map.setTile(7, 12, 1);
       map.setTile(6, 11, 1);
+      
       // obscurities
       map.setTile(6, 6, 2);
       map.setTile(3, 6, 5);
       map.setTile(9, 6, 5);
+      map.setTile(6, 9, 6);
+      
       // map
       map.setTile(1, 1, 1);
       map.setTile(2, 1, 1);
