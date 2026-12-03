@@ -1,13 +1,14 @@
 // --- BATTLE CITY ENGINE (Main Tab) ---
 // Bradley
 //stephen ---------------
-StartScreen gameScreen;
-int scoreg = 0;
 //-----------------------
-final int GRID_ROWS = 15;  final int GRID_COLS = 15; 
+final int GRID_ROWS = 13;  final int GRID_COLS = 13; 
             final int TILE_SIZE = 30; 
             
 
+int playStartedAt;
+int ellapsed;
+int secondsLeft;
 
 // Game States
 
@@ -25,15 +26,16 @@ PImage enemyPowerImg;PImage enemySpeedImg;
 
 PImage playerImg;
 
+PImage endScreen;
 // Tile Types
-
+char screen = 's';
 
 boolean keyUp, keyDown, keyLeft, keyRight, keySpace;
 Tank player;
 GameMap map;
 
 void setup() {
-  size(453, 453);
+  size(495, 495);
 
   frameRate(60);
   background(0);
@@ -44,20 +46,12 @@ void setup() {
   eagleImg = loadImage("GoldenEagle.png");
   playerImg = loadImage("PlayerTank.png");
   enemyBasicImg = loadImage("EnemyBasicTank.png");
+  endScreen = loadImage("RoughUI.png");
 
-//stephen ------------
-gameScreen = new StartScreen(); // create
-//--------------------
   
   map = new GameMap();
-  player = new Tank(3* TILE_SIZE, 3* TILE_SIZE, false);
+  player = new Tank(4* TILE_SIZE, 12* TILE_SIZE, false);
   
-  map.setTile(1, 2, 0);
-  map.setTile(1, 3, 1);
-  map.setTile(1, 4, 2);
-  map.setTile(1, 5, 3);
-  map.setTile(1, 6, 4);
-  map.setTile(1, 7, 5);
 }
 
 void draw() {
@@ -65,17 +59,17 @@ void draw() {
 background(23, 57, 82);
   
   // this draws witch screen is in effect
-  gameScreen.display(score);
-  
-  // we put active gameplay loops here
-  if (gameScreen.screen == 'p') {
-    // such as: move player, check collisions, update score yada yada
+  fill(255);
+  textSize(20);
+  // we put active gameplay loops here stephen made this
+  switch (screen) {
+    case 's': drawStart();     break;
+    case 'p': drawPlay(); ellapsed = millis() - playStartedAt; secondsLeft = (10000 - ellapsed) / 10;if (ellapsed >= 10000) {screen = 'g';} map.display(); player.display();      break;
+    case 'g': drawGameOver();      break;
+    case 'w': drawWin();      break;
   }
-//---------------
-map.display();
-   
-   player.update();
-   player.display();
+
+
    
 }
 
@@ -87,20 +81,19 @@ void keyPressed() {
 
 //stephen--------
 // this lets the class switch whitch screen via a key update thing
-  gameScreen.handleKeyPressed();
+    if (screen == 's' && key == ' ') {
+      screen = 'p';
+       map.firstMap();
+       playStartedAt = millis();
+    } 
+    
+    else if ((screen == 'g' || screen == 'w') && (key == 'r' || key == 'R')) {
+      screen = 's';
+      score = 0;
+        map = new GameMap();
+        player = new Tank(4* TILE_SIZE, 12* TILE_SIZE, false);
+    }
   
-  // da controls for screen transistions 
-  if (gameScreen.screen == 'p') {
-    if (key == 'g') gameScreen.screen = 'g'; // Press 'g' to test Game Over
-    if (key == ';') gameScreen.screen = ';'; // Press ';' to test Win
-    if (keyCode == UP) score += 10;          // Press UP arrow to add points
-  }
-  
-  // dis restets the score when pressing "r" or "R" but it dont work right now 
-  if (gameScreen.screen == 's') {
-    scoreg = 0;
-  }
-//--------------
 }
 
 void keyReleased() {
@@ -108,4 +101,28 @@ void keyReleased() {
   if (keyCode == DOWN)  keyDown = false;
   if (keyCode == LEFT)  keyLeft = false;
   if (keyCode == RIGHT) keyRight = false;
+}
+
+// stephen made this aswell as me
+void drawStart() {
+  text("Press SPACE to start", 30, 50);
+}
+
+void drawPlay() {
+  text("Playing", 390, 50);
+  drawScorePanel();
+}
+
+void drawScorePanel() {
+  text("Score: " + score, 390, 85);
+  text("time: " + secondsLeft/100, 390, 120);
+}
+void drawGameOver() {
+  
+  text("Game Over. Final score: " + score, 30, 50);
+  text("Time: " + ellapsed/100, 30, 120);
+  image(endScreen, 225, 225, 250, 250);
+}
+void drawWin() {
+  text("You win! Final score: " + score, 30, 50);
 }
