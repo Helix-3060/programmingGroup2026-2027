@@ -10,12 +10,14 @@ class Tank {
   int lastTopY = -1, lastBottomY = -1, lastLeftY = -1, lastRightY = -1;
   int tileU, tileB, tileR, tileL;
   boolean canMoveY, canMoveX;
+  boolean dead;
   // constructor
   Tank(float x, float y, boolean isColliding) {
     this.x = x;
     this.y = y;
     w = 26;
     h = 26;
+    dead = false;
     this.isColliding = isColliding;
   }
   void update() {int dx = 0, dy = 0; if (keyUp) {dy -= 1;} if (keyDown) {dy += 1;} if (keyLeft) {dx -= 1;} if (keyRight) {dx += 1;} move(dx, dy);}
@@ -25,19 +27,26 @@ class Tank {
     canMoveX = true;
     canMoveY = true;
     if ((tileU == 1 || tileU == 2 || tileU == 3 || tileU == 4 || tileU == 5) && nextY < y) {canMoveY = false;} 
-
+    else if (tileU == 6 && nextX > x) {canMoveX = false;dead = true;}
+    
     if ((tileB == 1 || tileB == 2 || tileB == 3 || tileB == 4 || tileB == 5) && nextY > y) {canMoveY = false;} 
-
+    else if (tileB == 6 && nextX > x) {canMoveX = false; dead = true;}
+    
     if ((tileL == 1 || tileL == 2 || tileL == 3 || tileL == 4 || tileL == 5) && nextX < x) {canMoveX = false;} 
-
-    if ((tileR == 1 || tileR == 2 || tileR == 3 || tileR == 4 || tileR == 5) && nextX > x) {canMoveX = false;} 
+    else if (tileL == 6 && nextX > x) {canMoveX = false;dead = true;}
+    
+    if ((tileR == 1 || tileR == 2 || tileR == 3 || tileR == 4 || tileR == 5) && nextX > x) {canMoveX = false;}
+    
+    else if (tileR == 6 && nextX > x) {canMoveX = false;dead = true;}
 
        
     if (canMoveX) {x = nextX;}
     if (canMoveY) {y = nextY;}
     }
   }
-  void display() {image(playerImg,x,y, w,h); }
+  void display() {if (!dead) {image(playerImg,x,y, w,h); update();} else {screen = 'g';}}
+  
+
   
   void collision(float nx, float ny) {
   
@@ -50,13 +59,14 @@ class Tank {
          // checks middle left                   || checks middle right
            int leftX = floor((nx) / TILE_SIZE);         int rightX = floor((nx + w - 1) / TILE_SIZE);
            int leftY = floor((ny + h/2) / TILE_SIZE);   int rightY = floor((ny + h/2) / TILE_SIZE);
+          /*
           stroke(1);
-          
           ellipse(nx+w/2, ny, 15, 10);
           ellipse(nx+w/2, ny+h-1, 20, 10);
           
           ellipse(nx, ny+h/2, 10, 25);
           ellipse(nx+w-1, ny+h/2, 10, 30);
+          */
           
           // now that we have positions to check, we can check them, using the function getTile()
           
