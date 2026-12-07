@@ -3,7 +3,7 @@ class EnemyTank extends Tank {
   int dir = 2;
 
   EnemyTank(float x, float y) {
-    super(x, y, false);
+    super(x, y);
     speed = 1;
   }
 
@@ -17,6 +17,7 @@ class EnemyTank extends Tank {
         else dir = 0;
       }
     }
+
     float oldX = x;
     float oldY = y;
 
