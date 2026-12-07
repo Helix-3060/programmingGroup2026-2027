@@ -34,6 +34,7 @@ boolean keyUp, keyDown, keyLeft, keyRight, keySpace;
 Tank player;
 EnemyTank enemy;
 GameMap map;
+Timer timer;
 
 void setup() {
   size(495, 495);
@@ -53,7 +54,7 @@ void setup() {
   map = new GameMap();
   player = new Tank(4, 12);
   enemy = new EnemyTank(1, 1);
-  
+  timer = new Timer(10);
   
 }
 
@@ -70,9 +71,14 @@ background(23, 57, 82);
     // stephen made the case, bradley added stuff to case 'p' which is play
     case 's': drawStart();     break;
     // specifically I added a simple timer, that started when the case is p obviously, 
-    case 'p': drawPlay(); ellapsed = millis() - playStartedAt; secondsLeft = (10000 - ellapsed) / 10;if (ellapsed >= 10000) {screen = 'g';} map.display(); player.display();
-    enemy.update();
-    enemy.display();
+    case 'p': 
+    //temporary stuff
+    
+    drawPlay();
+    if (timer.isFinished()) {screen = 'g'; println("finished");}
+    //-----
+      //ellapsed = millis() - playStartedAt; secondsLeft = (10000 - ellapsed) / 10; if (ellapsed >= 10000) {screen = 'g';} 
+    map.display(); player.display(); enemy.update(); enemy.display();
     break;
     case 'g': drawGameOver();      break;
     case 'w': drawWin();      break;
@@ -94,6 +100,7 @@ void keyPressed() {
       screen = 'p';
        map.firstMap();
        playStartedAt = millis();
+       timer.start();
     } 
     // bradley added the following:
     else if ((screen == 'g' || screen == 'w') && (key == 'r' || key == 'R')) {
@@ -102,6 +109,7 @@ void keyPressed() {
         map = new GameMap(); // this
         player = new Tank(4, 12); // and this
         enemy = new EnemyTank(1, 1); // lucas added this
+        timer = new Timer(10);
     }
 }
 
@@ -124,12 +132,12 @@ void drawPlay() {
 
 void drawScorePanel() {
   text("Score: " + score, 390, 85);
-  text("time: " + secondsLeft/100, 390, 120);
+  text("time: " + timer.getPassedTime()/1000, 390, 120);
 }
 
 void drawGameOver() {
   text("Game Over. Final score: " + score, 30, 50);
-  text("Time: " + ellapsed/1000, 30, 120);
+  text("Time: " + timer.getPassedTime()/1000, 30, 120);
   image(endScreen, 225, 225, 250, 250);
 }
 
