@@ -2,9 +2,9 @@
 // Bradley
 //stephen ---------------
 //-----------------------
-final int GRID_ROWS = 13;  final int GRID_COLS = 13;
-            final int TILE_SIZE = 30;
-
+final int GRID_ROWS = 13;  final int GRID_COLS = 13; 
+            final int TILE_SIZE = 30; 
+            
 
 int playStartedAt;
 int ellapsed;
@@ -27,7 +27,7 @@ PImage enemyPowerImg;PImage enemySpeedImg;
 PImage playerImg;
 
 PImage endScreen;
-// Tile Types
+// start screen
 char screen = 's';
 
 boolean keyUp, keyDown, keyLeft, keyRight, keySpace;
@@ -49,23 +49,27 @@ void setup() {
   enemyBasicImg = loadImage("EnemyBasicTank.png");
   endScreen = loadImage("RoughUI.png");
 
-
+  
   map = new GameMap();
-  player = new Tank(4* TILE_SIZE, 12* TILE_SIZE, false);
-  enemy = new EnemyTank(0, 0);
-
+  player = new Tank(4, 12);
+  enemy = new EnemyTank(1, 1);
+  
+  
 }
 
 void draw() {
 //stephen--------
 background(23, 57, 82);
-
+  
   // this draws witch screen is in effect
   fill(255);
   textSize(20);
   // we put active gameplay loops here stephen made this
   switch (screen) {
+    
+    // stephen made the case, bradley added stuff to case 'p' which is play
     case 's': drawStart();     break;
+    // specifically I added a simple timer, that started when the case is p obviously, 
     case 'p': drawPlay(); ellapsed = millis() - playStartedAt; secondsLeft = (10000 - ellapsed) / 10;if (ellapsed >= 10000) {screen = 'g';} map.display(); player.display();
     enemy.update();
     enemy.display();
@@ -75,7 +79,7 @@ background(23, 57, 82);
   }
 
 
-
+   
 }
 
 void keyPressed() {
@@ -90,16 +94,15 @@ void keyPressed() {
       screen = 'p';
        map.firstMap();
        playStartedAt = millis();
-    }
-
+    } 
+    // bradley added the following:
     else if ((screen == 'g' || screen == 'w') && (key == 'r' || key == 'R')) {
       screen = 's';
       score = 0;
-        map = new GameMap();
-        player = new Tank(4* TILE_SIZE, 12* TILE_SIZE, false);
-        enemy = new EnemyTank(0, 0);
+        map = new GameMap(); // this
+        player = new Tank(4, 12); // and this
+        enemy = new EnemyTank(1, 1); // lucas added this
     }
-
 }
 
 void keyReleased() {
@@ -109,7 +112,7 @@ void keyReleased() {
   if (keyCode == RIGHT) keyRight = false;
 }
 
-// stephen made this aswell as me
+// stephen made this. bradley added some things
 void drawStart() {
   text("Press SPACE to start", 30, 50);
 }
@@ -123,12 +126,13 @@ void drawScorePanel() {
   text("Score: " + score, 390, 85);
   text("time: " + secondsLeft/100, 390, 120);
 }
-void drawGameOver() {
 
+void drawGameOver() {
   text("Game Over. Final score: " + score, 30, 50);
-  text("Time: " + ellapsed/100, 30, 120);
+  text("Time: " + ellapsed/1000, 30, 120);
   image(endScreen, 225, 225, 250, 250);
 }
+
 void drawWin() {
   text("You win! Final score: " + score, 30, 50);
 }
