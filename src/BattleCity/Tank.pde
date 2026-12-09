@@ -6,6 +6,7 @@ class Tank {
   int speed = 2;
   
   // bradley
+  int rotation;
   int tileU, tileB, tileR, tileL; 
   boolean canMoveY, canMoveX;
   boolean dead;
@@ -16,6 +17,7 @@ class Tank {
   Tank(float x, float y) {
     this.x = x * TILE_SIZE;
     this.y = y * TILE_SIZE;
+    rotation = 0;
     w = 26;
     h = 26;
     dead = false;
@@ -26,11 +28,11 @@ class Tank {
   
   void update() {// simple, this class is just to update the tanks position, thing to add is the WASD keys 
     int dx = 0, dy = 0; 
-                 if (keyUp) {dy -= 1;} 
-                 if (keyDown) {dy += 1;} 
-                 if (keyLeft) {dx -= 1;} 
-                 if (keyRight) {dx += 1;} 
-               move(dx, dy);}
+               if (keyUp) {dy -= 1;   rotation = 0;} 
+               if (keyRight) {dx += 1;rotation = 1;} 
+               if (keyDown) {dy += 1; rotation = 2;}
+               if (keyLeft) {dx -= 1; rotation = 3;} 
+             move(dx, dy);}
   
   // Member Methods: behaviors of the tank.
   void move(int dx, int dy) {
@@ -61,7 +63,7 @@ class Tank {
     }
   }
   // this right here, is simply displaying the tank, but in the condition that dead is false, if not the screen changes, and the tank is no longer displayed
-  void display() {if (!dead) {image(playerImg,x,y, w,h); update();} else {screen = 'g';}}
+  void display() {if (!dead) {pushMatrix(); translate(x+w/2,y+h/2); rotate(rotation * HALF_PI); image(playerImg, -w/2, -h/2, w,h); popMatrix(); update();} else {screen = 'g';} }
   
 
   // this function is used in move, it is simply to assign a location on the grid to check, and then checking it using a function in GameMap, 
@@ -76,16 +78,29 @@ class Tank {
          // is middle left                           || is middle right
            int leftX = floor((nx) / TILE_SIZE);         int rightX = floor((nx + w - 1) / TILE_SIZE);
            int leftY = floor((ny + h/2) / TILE_SIZE);   int rightY = floor((ny + h/2) / TILE_SIZE);
+         // corners
            
           // this is for debugging. It was for knowing where it is checking, 
-          /*
-          stroke(1);
-          ellipse(nx+w/2, ny, 15, 10);
-          ellipse(nx+w/2, ny+h-1, 20, 10);
           
-          ellipse(nx, ny+h/2, 10, 25);
-          ellipse(nx+w-1, ny+h/2, 10, 30);
-          */
+          stroke(1);
+          //middles
+            // top
+          ellipse(nx+w/2, ny, 10, 10);
+            // bottom
+          ellipse(nx+w/2, ny+h-1, 10, 10);
+            // left
+          ellipse(nx, ny+h/2, 10, 10);
+            // right
+          ellipse(nx+w-1, ny+h/2, 10, 10);
+          // corners
+            // top left
+          ellipse(nx, ny, 10, 10);
+            // top right
+          ellipse(nx+w-1, ny, 10, 10);
+            // bottom left
+          ellipse(nx, ny+h-1, 10, 10);
+            // bottom right
+          ellipse(nx+w-1, ny+h-1, 10, 10);
           
           // now that we have positions to check, we can check them, using the function getTile()
           
