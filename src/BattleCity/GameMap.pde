@@ -22,11 +22,10 @@ class GameMap {
   void display() {
     for (int r = 0; r < grid.length; r++) {for (int c = 0; c < grid[r].length; c++) {
       noStroke();
-      if (grid[r][c] == 0) {fill(255); rect(c * cellSize, r * cellSize, cellSize, cellSize);}  /* empty tile */ if (grid[r][c] == 1) {image(brickImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* brick tile */
-      if (grid[r][c] == 2) {image(metalImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* steel tile */ if (grid[r][c] == 3) {image(eagleImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* eagle tile */
-      if (grid[r][c] == 4) {image(grassImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* tile bush */  if (grid[r][c] == 5) {image(waterImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* tile water */
-      if (grid[r][c] == 6) {fill(239, 55, 45);rect(c*cellSize, r*cellSize, cellSize, cellSize);}/* lava tile */                                                                               }}
-      
+      if (grid[r][c] == 0) {fill(0); rect(c * cellSize, r * cellSize, cellSize, cellSize);}     /* empty tile */ if (grid[r][c] == 1) {image(brickImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* brick tile */
+      if (grid[r][c] == 2) {image(metalImg, c * cellSize, r * cellSize, cellSize, cellSize);}   /* steel tile */ if (grid[r][c] == 3) {image(eagleImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* eagle tile */
+      if (grid[r][c] == 4) {image(grassImg, c * cellSize, r * cellSize, cellSize, cellSize);}   /* tile bush  */ if (grid[r][c] == 5) {image(waterImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* tile water */
+      if (grid[r][c] == 6) {fill(239, 55, 45);rect(c*cellSize, r*cellSize, cellSize, cellSize);}/* lava tile  */                                                                                        }}
 }
   
   int getTile(int x, int y) {
@@ -42,7 +41,9 @@ class GameMap {
    }
                             
 
-  void firstMap() {
+  void maps() {
+    switch(currentLevel) {
+      case 1:
       // eagle
       map.setTile(6, 12, 3);
       
@@ -116,5 +117,6 @@ class GameMap {
      map.setTile(10, 11, 1);
      map.setTile(11, 11, 1);  
      map.setTile(13, 11, 1);
+    }
   }
 }
