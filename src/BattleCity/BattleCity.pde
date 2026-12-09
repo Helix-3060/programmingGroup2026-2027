@@ -10,14 +10,14 @@ int playStartedAt;
 int ellapsed;
 int secondsLeft;
 
-// Game States
+// Game States (all are not being used right now)
 
 String selectedDifficulty = "Normal";
 boolean cheatsEnabled = false;       boolean useRandomMap = false; // Default to pre-made levels
 
 int currentLevel = 1;            int maxLevels = 10;
-int enemiesRemainingToSpawn = 0; int spawnTimer = 0;int score = 0;
-
+int enemiesRemainingToSpawn = 0; int spawnTimer = 0; int score = 0;
+//----------
 PImage brickImg;PImage metalImg;PImage grassImg;
       PImage waterImg;PImage eagleImg;
 
@@ -70,14 +70,12 @@ background(23, 57, 82);
     
     // stephen made the case, bradley added stuff to case 'p' which is play
     case 's': drawStart();     break;
-    // specifically I added a simple timer, that started when the case is p obviously, 
+    
     case 'p': 
-    //temporary stuff
+
     
     drawPlay();
     if (timer.isFinished()) {screen = 'g'; println("finished");}
-    //-----
-      //ellapsed = millis() - playStartedAt; secondsLeft = (10000 - ellapsed) / 10; if (ellapsed >= 10000) {screen = 'g';} 
     map.display(); player.display(); enemy.update(); enemy.display();
     break;
     case 'g': drawGameOver();      break;
@@ -98,7 +96,7 @@ void keyPressed() {
 // this lets the class switch whitch screen via a key update thing
     if (screen == 's' && key == ' ') {
       screen = 'p';
-       map.firstMap();
+       map.maps();
        playStartedAt = millis();
        timer.start();
     } 
