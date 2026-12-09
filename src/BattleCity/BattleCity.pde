@@ -5,7 +5,7 @@
 final int GRID_ROWS = 13;  final int GRID_COLS = 13; 
             final int TILE_SIZE = 30; 
             
-
+int time = 60;
 int playStartedAt;
 int ellapsed;
 int secondsLeft;
@@ -54,7 +54,7 @@ void setup() {
   map = new GameMap();
   player = new Tank(4, 12);
   enemy = new EnemyTank(1, 1);
-  timer = new Timer(10);
+  timer = new Timer(time);
   
 }
 
@@ -105,9 +105,10 @@ void keyPressed() {
       screen = 'p';
       score = 0;
         map = new GameMap(); // this
+        map.maps();
         player = new Tank(4, 12); // and this
         enemy = new EnemyTank(1, 1); // lucas added this
-        timer = new Timer(10);
+        timer = new Timer(time);
         timer.start();
     }
 }
