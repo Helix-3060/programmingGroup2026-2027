@@ -35,7 +35,7 @@ class Timer {
 
 // this added by bradley
   int getPassedTime() {
-    if (running) {
+    if (screen == 'g') {
       return millis()-savedTime;
     } else {return totalTime;}
   }
