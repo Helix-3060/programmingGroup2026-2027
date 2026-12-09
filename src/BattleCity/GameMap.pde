@@ -45,78 +45,78 @@ class GameMap {
     switch(currentLevel) {
       case 1:
       // eagle
-      map.setTile(6, 12, 3);
+      setTile(6, 12, 3);
       
       // eagle defense
-      map.setTile(5, 12, TILE_BRICK);
-      map.setTile(7, 12, TILE_BRICK);
-      map.setTile(6, 11, TILE_BRICK);
+      setTile(5, 12, TILE_BRICK);
+      setTile(7, 12, TILE_BRICK);
+      setTile(6, 11, TILE_BRICK);
       
       // obscurities
-      map.setTile(6, 6, TILE_STEEL);
-      map.setTile(3, 6, TILE_WATER);
-      map.setTile(9, 6, TILE_WATER);
-      map.setTile(6, 9, TILE_LAVA);
+      setTile(6, 6, TILE_STEEL);
+      setTile(3, 6, TILE_WATER);
+      setTile(9, 6, TILE_WATER);
+      setTile(6, 9, TILE_LAVA);
       
       // map
-      map.setTile(1, 1, TILE_BRICK);
-      map.setTile(2, 1, TILE_BRICK);
-      map.setTile(4, 1, TILE_BRICK);
-      map.setTile(5, 1, TILE_BRICK);
-      map.setTile(7, 1, TILE_BRICK);
-      map.setTile(8, 1, TILE_BRICK);
-      map.setTile(10, 1, TILE_BRICK);
-      map.setTile(11, 1, TILE_BRICK);
-      map.setTile(13, 1, TILE_BRICK);
-      
-      map.setTile(1, 3, TILE_BRICK);
-      map.setTile(2, 3, TILE_BRICK);
-      map.setTile(4, 3, TILE_BRICK);
-      map.setTile(5, 3, TILE_BRICK);
-      map.setTile(7, 3, TILE_BRICK);
-      map.setTile(8, 3, TILE_BRICK);
-      map.setTile(10, 3, TILE_BRICK);
-      map.setTile(11, 3, TILE_BRICK);
-      map.setTile(13, 3, TILE_BRICK);
-      
-      map.setTile(1, 5, TILE_BRICK);
-      map.setTile(2, 5, TILE_BRICK);
-      map.setTile(4, 5, TILE_BRICK);
-      map.setTile(5, 5, TILE_BRICK);
-      map.setTile(7, 5, TILE_BRICK);
-      map.setTile(8, 5, TILE_BRICK);
-      map.setTile(10, 5, TILE_BRICK);
-      map.setTile(11, 5, TILE_BRICK);
-      map.setTile(13, 5, TILE_BRICK);
-      
-      map.setTile(1, 7, TILE_BRICK);
-      map.setTile(2, 7, TILE_BRICK);
-      map.setTile(4, 7, TILE_BRICK);
-      map.setTile(5, 7, TILE_BRICK);
-      map.setTile(7, 7, TILE_BRICK);
-      map.setTile(8, 7, TILE_BRICK);
-      map.setTile(10, 7, TILE_BRICK);
-      map.setTile(11, 7, TILE_BRICK);
-      map.setTile(13, 7, TILE_BRICK);
-      
-      map.setTile(1, 9, TILE_BRICK);
-      map.setTile(2, 9, TILE_BUSH);
-      map.setTile(3, 9, TILE_BUSH);
-      map.setTile(4, 9, TILE_BRICK);
-      map.setTile(5, 9, TILE_BRICK);
-      map.setTile(7, 9, TILE_BRICK);
-      map.setTile(8, 9, TILE_BRICK);
-      map.setTile(10, 9, TILE_BRICK);
-      map.setTile(11, 9, TILE_BRICK);  
-      map.setTile(13, 9, TILE_BRICK);
+      setTile(1, 1, TILE_BRICK);
+      setTile(2, 1, TILE_BRICK);
+      setTile(4, 1, TILE_BRICK);
+      setTile(5, 1, TILE_BRICK);
+      setTile(7, 1, TILE_BRICK);
+      setTile(8, 1, TILE_BRICK);
+      setTile(10, 1, TILE_BRICK);
+      setTile(11, 1, TILE_BRICK);
+      setTile(13, 1, TILE_BRICK);
      
-      map.setTile(1, 11, TILE_BRICK);
-      map.setTile(2, 11, TILE_BRICK);
-      map.setTile(5, 11, TILE_BRICK);
-      map.setTile(7, 11, TILE_BRICK);
-      map.setTile(10, 11, TILE_BRICK);
-      map.setTile(11, 11, TILE_BRICK);  
-      map.setTile(13, 11, TILE_BRICK);
+      setTile(1, 3, TILE_BRICK);
+      setTile(2, 3, TILE_BRICK);
+      setTile(4, 3, TILE_BRICK);
+      setTile(5, 3, TILE_BRICK);
+      setTile(7, 3, TILE_BRICK);
+      setTile(8, 3, TILE_BRICK);
+      setTile(10, 3, TILE_BRICK);
+      setTile(11, 3, TILE_BRICK);
+      setTile(13, 3, TILE_BRICK);
+      
+      setTile(1, 5, TILE_BRICK);
+      setTile(2, 5, TILE_BRICK);
+      setTile(4, 5, TILE_BRICK);
+      setTile(5, 5, TILE_BRICK);
+      setTile(7, 5, TILE_BRICK);
+      setTile(8, 5, TILE_BRICK);
+      setTile(10, 5, TILE_BRICK);
+      setTile(11, 5, TILE_BRICK);
+      setTile(13, 5, TILE_BRICK);
+      
+      setTile(1, 7, TILE_BRICK);
+      setTile(2, 7, TILE_BRICK);
+      setTile(4, 7, TILE_BRICK);
+      setTile(5, 7, TILE_BRICK);
+      setTile(7, 7, TILE_BRICK);
+      setTile(8, 7, TILE_BRICK);
+      setTile(10, 7, TILE_BRICK);
+      setTile(11, 7, TILE_BRICK);
+      setTile(13, 7, TILE_BRICK);
+      
+      setTile(1, 9, TILE_BRICK);
+      setTile(2, 9, TILE_BUSH);
+      setTile(3, 9, TILE_BUSH);
+      setTile(4, 9, TILE_BRICK);
+      setTile(5, 9, TILE_BRICK);
+      setTile(7, 9, TILE_BRICK);
+      setTile(8, 9, TILE_BRICK);
+      setTile(10, 9, TILE_BRICK);
+      setTile(11, 9, TILE_BRICK);  
+      setTile(13, 9, TILE_BRICK);
+     
+      setTile(1, 11, TILE_BRICK);
+      setTile(2, 11, TILE_BRICK);
+      setTile(5, 11, TILE_BRICK);
+      setTile(7, 11, TILE_BRICK);
+      setTile(10, 11, TILE_BRICK);
+      setTile(11, 11, TILE_BRICK);  
+      setTile(13, 11, TILE_BRICK);
       case 2:
     }
   }
