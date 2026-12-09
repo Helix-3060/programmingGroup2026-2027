@@ -43,16 +43,16 @@ class Tank {
       canMoveX = true; // makes it so the tank can move, so that when the game starts, the tank can move, 
       canMoveY = true;
       // there is one condition,
-      if ((tileU == 1 || tileU == 2 || tileU == 3 || tileU == 4 || tileU == 5) && nextY < y) {canMoveY = false;} // if the tile above is a brick, steel, water, or eagle, then it sets canMoveY to false
+      if ((tileU == 1 || tileU == 2 || tileU == 3 || tileU == 5) && nextY < y) {canMoveY = false;} // if the tile above is a brick, steel, water, or eagle, then it sets canMoveY to false
       else if (tileU == 6 && nextY < y) {canMoveX = false;dead = true;} // this right here, is for the lava tile.
     
-      if ((tileB == 1 || tileB == 2 || tileB == 3 || tileB == 4 || tileB == 5) && nextY > y) {canMoveY = false;} // if the tile below is a brick, steel, water, or eagle, then it sets canMoveY to false
+      if ((tileB == 1 || tileB == 2 || tileB == 3 || tileB == 5) && nextY > y) {canMoveY = false;} // if the tile below is a brick, steel, water, or eagle, then it sets canMoveY to false
       else if (tileB == 6 && nextY > y) {canMoveX = false; dead = true;} // this right here, is for the lava tile.
     
-      if ((tileL == 1 || tileL == 2 || tileL == 3 || tileL == 4 || tileL == 5) && nextX < x) {canMoveX = false;} // if the tile to the left is a brick, steel, water, or eagle, then it sets canMoveX to false
+      if ((tileL == 1 || tileL == 2 || tileL == 3 || tileL == 5) && nextX < x) {canMoveX = false;} // if the tile to the left is a brick, steel, water, or eagle, then it sets canMoveX to false
       else if (tileL == 6 && nextX < x) {canMoveX = false;dead = true;} // this right here, is for the lava tile.
     
-      if ((tileR == 1 || tileR == 2 || tileR == 3 || tileR == 4 || tileR == 5) && nextX > x) {canMoveX = false;} // if the tile to the right is a brick, steel, water, or eagle, then it sets canMoveX to false
+      if ((tileR == 1 || tileR == 2 || tileR == 3 || tileR == 5) && nextX > x) {canMoveX = false;} // if the tile to the right is a brick, steel, water, or eagle, then it sets canMoveX to false
       else if (tileR == 6 && nextX > x) {canMoveX = false;dead = true;} // this right here, is for the lava tile.
 
       // if either canMoveX, or canMoveY is false then you cant move x, or y depending on if its false
