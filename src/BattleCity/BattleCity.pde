@@ -102,12 +102,13 @@ void keyPressed() {
     } 
     // bradley added the following:
     else if ((screen == 'g' || screen == 'w') && (key == 'r' || key == 'R')) {
-      screen = 's';
+      screen = 'p';
       score = 0;
         map = new GameMap(); // this
         player = new Tank(4, 12); // and this
         enemy = new EnemyTank(1, 1); // lucas added this
         timer = new Timer(10);
+        timer.start();
     }
 }
 
@@ -130,7 +131,7 @@ void drawPlay() {
 
 void drawScorePanel() {
   text("Score: " + score, 390, 85);
-  text("time: " + timer.getPassedTime()/1000, 390, 120);
+  text("time: " + timer.getTimeLeft()/1000, 390, 120);
 }
 
 void drawGameOver() {
