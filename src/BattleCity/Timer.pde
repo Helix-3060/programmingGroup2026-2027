@@ -1,5 +1,6 @@
-// Example 10-5: Object-oriented timer,bradley changed, originally created by DANIEL SHIFFMAN
 
+// brad class SEE BELOW
+// Example 10-5: Object-oriented timer, originally created by DANIEL SHIFFMAN, bradley changed some things
 class Timer {
   boolean running=false; // bradley
   int savedTime; // When Timer started
@@ -7,7 +8,7 @@ class Timer {
 
   Timer(int tempTotalTime) {
     totalTime = tempTotalTime*1000;
-    running = true;
+
   }
 
   // Starting the timer
@@ -38,4 +39,5 @@ class Timer {
       return millis()-savedTime;
     } else {return totalTime;}
   }
+  int getTimeLeft() {return totalTime-getPassedTime();}
 }
