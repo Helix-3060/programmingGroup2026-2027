@@ -21,8 +21,8 @@ class GameMap {
   }
   void display() {
     for (int r = 0; r < grid.length; r++) {for (int c = 0; c < grid[r].length; c++) {
-      noStroke();
-      if (grid[r][c] == 0) {fill(0); rect(c * cellSize, r * cellSize, cellSize, cellSize);}     /* empty tile */ if (grid[r][c] == 1) {image(brickImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* brick tile */
+      //noStroke();
+      if (grid[r][c] == 0) {fill(200); rect(c * cellSize, r * cellSize, cellSize, cellSize);}     /* empty tile */ if (grid[r][c] == 1) {image(brickImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* brick tile */
       if (grid[r][c] == 2) {image(metalImg, c * cellSize, r * cellSize, cellSize, cellSize);}   /* steel tile */ if (grid[r][c] == 3) {image(eagleImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* eagle tile */
       if (grid[r][c] == 4) {image(grassImg, c * cellSize, r * cellSize, cellSize, cellSize);}   /* tile bush  */ if (grid[r][c] == 5) {image(waterImg, c * cellSize, r * cellSize, cellSize, cellSize);}  /* tile water */
       if (grid[r][c] == 6) {fill(239, 55, 45);rect(c*cellSize, r*cellSize, cellSize, cellSize);}/* lava tile  */                                                                                        }}
@@ -30,11 +30,11 @@ class GameMap {
   
   int getTile(int x, int y) {
     if (x < 0 || x >= GRID_COLS || y < 0 || y >= GRID_ROWS) {tileType = TILE_STEEL; return tileType;}
-    else if (grid[y][x] == 1) {/*println("brick tile at ", x, "," ,y);*/tileType = TILE_BRICK; return tileType;} 
-    else if (grid[y][x] == 2) {/*println("steel tile at", x, ",", y);*/ tileType = TILE_STEEL; return tileType;}
-    else if (grid[y][x] == 3) {/*println("eagle tile at", x, ",", y);*/ tileType = TILE_EAGLE; return tileType;}
-    else if (grid[y][x] == 4) {/*println(" bush tile at", x, "," ,y);*/ tileType = TILE_BUSH; return tileType;}
-    else if (grid[y][x] == 5) {/*println("water tile at", x, "," ,y);*/ tileType = TILE_WATER; return tileType;}
+    else if (grid[y][x] == 1) {/*println("brick tile at ", x, "," ,y);*/ tileType = TILE_BRICK; return tileType;} 
+    else if (grid[y][x] == 2) {/*println("steel tile at", x, ",", y);*/  tileType = TILE_STEEL; return tileType;}
+    else if (grid[y][x] == 3) {/*println("eagle tile at", x, ",", y);*/  tileType = TILE_EAGLE; return tileType;}
+    else if (grid[y][x] == 4) {/*println(" bush tile at", x, "," ,y);*/  tileType = TILE_BUSH; return tileType;}
+    else if (grid[y][x] == 5) {/*println("water tile at", x, "," ,y);*/  tileType = TILE_WATER; return tileType;}
     else if (grid[y][x] == 6) {tileType = TILE_LAVA; return tileType;}
     else {tileType = TILE_EMPTY; return tileType;}
               
@@ -48,26 +48,17 @@ class GameMap {
       setTile(6, 12, 3);
       
       // eagle defense
-      setTile(5, 12, TILE_BRICK);
-      setTile(7, 12, TILE_BRICK);
-      setTile(6, 11, TILE_BRICK);
+      setTile(5, 12, TILE_BRICK); setTile(7, 12, TILE_BRICK);
+                  setTile(6, 11, TILE_BRICK);
       
       // obscurities
-      setTile(6, 6, TILE_STEEL);
-      setTile(3, 6, TILE_WATER);
-      setTile(9, 6, TILE_WATER);
-      setTile(6, 9, TILE_LAVA);
+      setTile(6, 6, TILE_STEEL); setTile(3, 6, TILE_WATER);
+      setTile(9, 6, TILE_WATER); setTile(6, 9, TILE_LAVA);
       
       // map
-      setTile(1, 1, TILE_BRICK);
-      setTile(2, 1, TILE_BRICK);
-      setTile(4, 1, TILE_BRICK);
-      setTile(5, 1, TILE_BRICK);
-      setTile(7, 1, TILE_BRICK);
-      setTile(8, 1, TILE_BRICK);
-      setTile(10, 1, TILE_BRICK);
-      setTile(11, 1, TILE_BRICK);
-      setTile(13, 1, TILE_BRICK);
+      setTile(1, 1, TILE_BRICK);  setTile(2, 1, TILE_BRICK);  setTile(4, 1, TILE_BRICK);
+      setTile(5, 1, TILE_BRICK);  setTile(7, 1, TILE_BRICK);  setTile(8, 1, TILE_BRICK);
+      setTile(10, 1, TILE_BRICK); setTile(11, 1, TILE_BRICK); setTile(13, 1, TILE_BRICK);
      
       setTile(1, 3, TILE_BRICK);
       setTile(2, 3, TILE_BRICK);
@@ -118,6 +109,10 @@ class GameMap {
       setTile(11, 11, TILE_BRICK);  
       setTile(13, 11, TILE_BRICK);
       case 2:
+      
+      case 3:
+      case 4:
+      case 5:
     }
   }
 }
