@@ -1,4 +1,4 @@
-// Bradley Nieto
+// Bradley Nieto（for variable identify and map1） Lucas Li（for map2-9）
 class GameMap {
   
   // member variable
