@@ -1,7 +1,7 @@
 // --- BATTLE CITY ENGINE (Main Tab) ---
 // Bradley
 //stephen ---------------
-//-----------------------
+//Lucas（for Adaptability with enemytank.pde)-----------------------
 final int GRID_ROWS = 13;  final int GRID_COLS = 13; 
             final int TILE_SIZE = 30; 
             
