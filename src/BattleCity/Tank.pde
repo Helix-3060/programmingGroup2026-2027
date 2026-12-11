@@ -7,7 +7,8 @@ class Tank {
   
   // bradley
   int rotation;
-  int tileU, tileB, tileR, tileL; 
+  int tileU, tileB, tileR, tileL;
+  int tileUL, tileBL, tileUR, tileBR;
   boolean canMoveY, canMoveX;
   boolean dead;
   // ------------------------------
@@ -45,23 +46,44 @@ class Tank {
       canMoveX = true; // makes it so the tank can move, so that when the game starts, the tank can move, 
       canMoveY = true;
       // there is one condition,
-      if ((tileU == 1 || tileU == 2 || tileU == 3 || tileU == 5) && nextY < y) {canMoveY = false;} // if the tile above is a brick, steel, water, or eagle, then it sets canMoveY to false
-      else if (tileU == 6 && nextY < y) {canMoveX = false;dead = true;} // this right here, is for the lava tile.
-    
-      if ((tileB == 1 || tileB == 2 || tileB == 3 || tileB == 5) && nextY > y) {canMoveY = false;} // if the tile below is a brick, steel, water, or eagle, then it sets canMoveY to false
-      else if (tileB == 6 && nextY > y) {canMoveX = false; dead = true;} // this right here, is for the lava tile.
-    
-      if ((tileL == 1 || tileL == 2 || tileL == 3 || tileL == 5) && nextX < x) {canMoveX = false;} // if the tile to the left is a brick, steel, water, or eagle, then it sets canMoveX to false
-      else if (tileL == 6 && nextX < x) {canMoveX = false;dead = true;} // this right here, is for the lava tile.
-    
-      if ((tileR == 1 || tileR == 2 || tileR == 3 || tileR == 5) && nextX > x) {canMoveX = false;} // if the tile to the right is a brick, steel, water, or eagle, then it sets canMoveX to false
-      else if (tileR == 6 && nextX > x) {canMoveX = false;dead = true;} // this right here, is for the lava tile.
+        // going up
+          if (solid(tileU) && nextY < y) canMoveY = false; // if the tile above is a brick, steel, water, or eagle, then it sets canMoveY to false
+            else if (tileU == 6 && nextY < y) {canMoveX = false; dead = true;} // this right here, is for the lava tile.
+        // going down
+          if (solid(tileB) && nextY > y) canMoveY = false; // if the tile below is a brick, steel, water, or eagle, then it sets canMoveY to false
+            else if (tileB == 6 && nextY > y) {canMoveX = false; dead = true;} // this right here, is for the lava tile.
+        // goind left
+          if (solid(tileL) && nextX < x) canMoveX = false; // if the tile to the left is a brick, steel, water, or eagle, then it sets canMoveX to false
+            else if (tileL == 6 && nextX < x) {canMoveX = false; dead = true;} // this right here, is for the lava tile.
+        // going right
+          if (solid(tileR) && nextX > x) canMoveX = false; // if the tile to the right is a brick, steel, water, or eagle, then it sets canMoveX to false
+            else if (tileR == 6 && nextX > x) {canMoveX = false; dead = true;} // this right here, is for the lava tile.
+            
+      // corners we also check the corners, because of a bug we found that you can clip into the walls
+      
+        // top
+          if ((solid(tileUL) || solid(tileUR)) && nextY < y) canMoveY = false;
+            else if ((tileUL == 6 || tileUR == 6) && nextY < y) {canMoveX = false; dead = true;}
+        // bottom
+          if ((solid(tileBL) || solid(tileBR)) && nextY > y) canMoveX = false;
+            else if ((tileUL == 6 || tileUR == 6) && nextY > y) {canMoveX = false; dead = true;}
+        // left
+          if ((solid(tileUL) || solid(tileBL)) && nextX < x) canMoveX = false;
+            else if ((tileUL == 6 || tileBL == 6) && nextX < x) {canMoveX = false; dead = true;}
+        // right 
+          if ((solid(tileUR) || solid(tileBR)) && nextX > x) canMoveX = false;
+            else if ((tileUR == 6 || tileBR == 6) && nextX < x) {canMoveX = false; dead = true;}
+        
+        
 
       // if either canMoveX, or canMoveY is false then you cant move x, or y depending on if its false
       if (canMoveX) {x = nextX;}
       if (canMoveY) {y = nextY;}
     }
   }
+  boolean solid(int t) {if (t == 1 || t == 2 || t == 3 || t == 5) {return true;} else {return false;}}
+  
+  
   // this right here, is simply displaying the tank, but in the condition that dead is false, if not the screen changes, and the tank is no longer displayed
   void display() {if (!dead) {pushMatrix(); translate(x+w/2,y+h/2); rotate(rotation * HALF_PI); image(playerImg, -w/2, -h/2, w,h); popMatrix(); update();} else {screen = 'g';} }
   
@@ -79,6 +101,14 @@ class Tank {
            int leftX = floor((nx) / TILE_SIZE);         int rightX = floor((nx + w - 1) / TILE_SIZE);
            int leftY = floor((ny + h/2) / TILE_SIZE);   int rightY = floor((ny + h/2) / TILE_SIZE);
          // corners
+           int topLeftX = floor((nx) / TILE_SIZE), topLeftY = floor((ny) / TILE_SIZE);
+           
+           int topRightX = floor((nx + w - 1) / TILE_SIZE), topRightY = floor((ny) / TILE_SIZE);
+           
+           int bottomLeftX = floor((nx) / TILE_SIZE), bottomLeftY = floor((ny + h - 1) / TILE_SIZE);
+           
+           int bottomRightX = floor((nx + w - 1) / TILE_SIZE), bottomRightY = floor((ny + h - 1) / TILE_SIZE);
+           
            
           // this is for debugging. It was for knowing where it is checking, 
           
@@ -92,22 +122,32 @@ class Tank {
           ellipse(nx, ny+h/2, 10, 10);
             // right
           ellipse(nx+w-1, ny+h/2, 10, 10);
+          
           // corners
             // top left
-          ellipse(nx, ny, 10, 10);
+              ellipse(nx, ny, 10, 10);
+              
             // top right
-          ellipse(nx+w-1, ny, 10, 10);
+              ellipse(nx+w-1, ny, 10, 10);
+              
             // bottom left
-          ellipse(nx, ny+h-1, 10, 10);
+              ellipse(nx, ny+h-1, 10, 10);
+              
             // bottom right
-          ellipse(nx+w-1, ny+h-1, 10, 10);
+              ellipse(nx+w-1, ny+h-1, 10, 10);
           
           // now that we have positions to check, we can check them, using the function getTile()
+            // top                            and bottom                                of tank.
+              tileU = map.getTile(topX, topY);    tileB = map.getTile(bottomX, bottomY);
+            // left                           and right                               of the tank.
+              tileL = map.getTile(leftX, leftY);  tileR = map.getTile(rightX, rightY);
+              
+            // top left                                   &    top right
+              tileUL = map.getTile(topLeftX, topLeftY);        tileUR = map.getTile(topRightX, topRightY);
+            // bottom left                                &    bottom right
+              tileBL = map.getTile(bottomLeftX, bottomLeftY);  tileBR = map.getTile(bottomRightX, bottomRightY);
           
-        // top                            and bottom                                of tank.
-          tileU = map.getTile(topX, topY);    tileB = map.getTile(bottomX, bottomY);
-        // left                           and right                               of the tank.
-          tileL = map.getTile(leftX, leftY);  tileR = map.getTile(rightX, rightY);
+          
    }
 
 }
