@@ -4,10 +4,10 @@
 //Lucas（for Adaptability with enemytank.pde and music)-----------------------
 import processing.sound.*;
 SoundFile music;
-
 final int GRID_ROWS = 13;  final int GRID_COLS = 13; 
             final int TILE_SIZE = 30; 
 
+int time = 60;
 int playStartedAt;
 int ellapsed;
 int secondsLeft;
@@ -17,7 +17,7 @@ int secondsLeft;
 String selectedDifficulty = "Normal";
 boolean cheatsEnabled = false;       boolean useRandomMap = false; // Default to pre-made levels
 
-int currentLevel = 9;            int maxLevels = 10;
+int currentLevel = 1;            int maxLevels = 10;
 int enemiesRemainingToSpawn = 0; int spawnTimer = 0; int score = 0;
 //----------
 PImage brickImg;PImage metalImg;PImage grassImg;
@@ -40,6 +40,7 @@ Timer timer;
 
 void setup() {
   size(495, 495);
+
   frameRate(60);
   background(0);
   brickImg = loadImage("Brick.png");
@@ -60,26 +61,27 @@ music.loop();
   map = new GameMap();
   player = new Tank(4, 12);
   enemy = new EnemyTank(1, 1);
-  timer = new Timer(676767);
-  
+  timer = new Timer(10);
+  timer = new Timer(time);
+
 }
 
 void draw() {
 //stephen--------
 background(23, 57, 82);
-  
+
   // this draws witch screen is in effect
   fill(255);
   textSize(20);
   // we put active gameplay loops here stephen made this
   switch (screen) {
-    
+
     // stephen made the case, bradley added stuff to case 'p' which is play
     case 's': drawStart();     break;
-    
+
     case 'p': 
 
-    
+
     drawPlay();
     if (timer.isFinished()) {screen = 'g'; println("finished");}
     map.display(); player.display(); enemy.update(); enemy.display();
@@ -89,7 +91,7 @@ background(23, 57, 82);
   }
 
 
-   
+
 }
 
 void keyPressed() {
@@ -108,12 +110,15 @@ void keyPressed() {
     } 
     // bradley added the following:
     else if ((screen == 'g' || screen == 'w') && (key == 'r' || key == 'R')) {
-      screen = 's';
+      screen = 'p';
       score = 0;
         map = new GameMap(); // this
+        map.maps();
         player = new Tank(4, 12); // and this
         enemy = new EnemyTank(1, 1); // lucas added this
         timer = new Timer(10);
+        timer = new Timer(time);
+        timer.start();
     }
 }
 
@@ -136,7 +141,7 @@ void drawPlay() {
 
 void drawScorePanel() {
   text("Score: " + score, 390, 85);
-  text("time: " + timer.getPassedTime()/1000, 390, 120);
+  text("time: " + timer.getTimeLeft()/1000, 390, 120);
 }
 
 void drawGameOver() {
