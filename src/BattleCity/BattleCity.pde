@@ -3,6 +3,8 @@
 //stephen ---------------
 //Lucas（for Adaptability with enemytank.pde and music)-----------------------
 
+import processing.sound.*;
+SoundFile music;
 
 final int GRID_ROWS = 13;  final int GRID_COLS = 13; 
             final int TILE_SIZE = 30; 
@@ -60,6 +62,15 @@ void setup() {
   enemy = new EnemyTank(1, 1);
   timer = new Timer(10);
   timer = new Timer(time);
+
+if (platform == WINDOWS) {
+  MultiChannel.usePortAudio();
+}
+
+music = new SoundFile(this, "BGM.mp3");
+music.amp(1);
+music.loop();
+
 
 }
 
