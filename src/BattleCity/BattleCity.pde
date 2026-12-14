@@ -128,6 +128,7 @@ void keyReleased() {
 // stephen made this. bradley added some things
 void drawStart() {
   text("Press SPACE to start", 30, 50);
+  text("Controls: Arrow Keys, Space, R", 30, 50);
 }
 
 void drawPlay() {
