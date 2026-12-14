@@ -3,8 +3,6 @@
 //stephen ---------------
 //Lucas（for Adaptability with enemytank.pde and music)-----------------------
 
-import processing.sound.*;
-SoundFile music;
 
 final int GRID_ROWS = 13;  final int GRID_COLS = 13; 
             final int TILE_SIZE = 30; 
@@ -13,7 +11,6 @@ int time = 60;
 int playStartedAt;
 int ellapsed;
 int secondsLeft;
-
 
 // Game States (all are not being used right now)
 
@@ -40,6 +37,7 @@ Tank player;
 EnemyTank enemy;
 GameMap map;
 Timer timer;
+Bullet bullet;
 
 void setup() {
   size(495, 495);
@@ -62,13 +60,6 @@ void setup() {
   enemy = new EnemyTank(1, 1);
   timer = new Timer(10);
   timer = new Timer(time);
-  
-  
-if (platform == WINDOWS) {
-  MultiChannel.usePortAudio();
-}
-
-music = new SoundFile(this, "BGM.mp3");
 
 }
 
@@ -79,7 +70,7 @@ background(23, 57, 82);
   // this draws witch screen is in effect
   fill(255);
   textSize(20);
-  // we put active gameplay loops here stephen made this
+  // we put  gameplay loops here stephen made this
   switch (screen) {
 
     // stephen made the case, bradley added stuff to case 'p' which is play
@@ -113,7 +104,7 @@ void keyPressed() {
        map.maps();
        playStartedAt = millis();
        timer.start();
-    } 
+    }  if (screen == 'p' && key == ' ') {player.shooting();}
     // bradley added the following:
     else if ((screen == 'g' || screen == 'w') && (key == 'r' || key == 'R')) {
       screen = 'p';
@@ -139,9 +130,6 @@ void keyReleased() {
 void drawStart() {
   text("Press SPACE to start", 30, 50);
   text("Controls: Arrow Keys, Space, R", 30, 100);
-  text("made with the prossesing envierment", 30, 450);
-  tint(255, 78);
-  image(endScreen, 225, 225, 250, 250);
 }
 
 void drawPlay() {
