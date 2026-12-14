@@ -141,6 +141,8 @@ void keyReleased() {
 void drawStart() {
   text("Press SPACE to start", 30, 50);
   text("Controls: Arrow Keys, Space, R", 30, 100);
+  text("made with the prossesing envierment", 30, 450);
+  image(endScreen, 200, 150, 250, 250);
 }
 
 void drawPlay() {
