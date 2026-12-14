@@ -11,6 +11,8 @@ class Tank {
   int tileUL, tileBL, tileUR, tileBR;
   boolean canMoveY, canMoveX;
   boolean dead;
+  
+  
   // ------------------------------
   
   
@@ -29,14 +31,14 @@ class Tank {
   
   void update() {// simple, this class is just to update the tanks position, thing to add is the WASD keys 
     int dx = 0, dy = 0; 
-               if (keyUp) {dy -= 1;   rotation = 0;} 
-               if (keyRight) {dx += 1;rotation = 1;} 
-               if (keyDown) {dy += 1; rotation = 2;}
-               if (keyLeft) {dx -= 1; rotation = 3;} 
-             move(dx, dy);}
-  
+      if (keyUp) {dy -= 1;   rotation = 0;} if (keyRight) {dx += 1;rotation = 1;} 
+      if (keyDown) {dy += 1; rotation = 2;} if (keyLeft) {dx -= 1; rotation = 3;} 
+        move(dx, dy);
+        if (bullet != null && bullet.active) {bullet.fire(); bullet.display();}
+  }
   // Member Methods: behaviors of the tank.
   void move(int dx, int dy) {
+    
     for (int i = 0; i < speed; i++) {// only moves as fast as speed variable. so if speed=2, then it runs twice. and moves 2 pixels
     
       float nextX = x + dx;float nextY = y + dy;
@@ -45,7 +47,7 @@ class Tank {
       
       canMoveX = true; // makes it so the tank can move, so that when the game starts, the tank can move, 
       canMoveY = true;
-      // there is one condition,
+      // there is one condition, (collisions)
         // going up
           if (solid(tileU) && nextY < y) canMoveY = false; // if the tile above is a brick, steel, water, or eagle, then it sets canMoveY to false
             else if (tileU == 6 && nextY < y) {canMoveX = false; dead = true;} // this right here, is for the lava tile.
@@ -81,16 +83,31 @@ class Tank {
       if (canMoveY) {y = nextY;}
     }
   }
+  
   boolean solid(int t) {if (t == 1 || t == 2 || t == 3 || t == 5) {return true;} else {return false;}}
+  
+  void shooting() {if (bullet == null || !bullet.active) {println("null"); bullet = new Bullet(x + w/2, y + h/2, rotation);}
+                   
+                 }
   
   
   // this right here, is simply displaying the tank, but in the condition that dead is false, if not the screen changes, and the tank is no longer displayed
-  void display() {if (!dead) {pushMatrix(); translate(x+w/2,y+h/2); rotate(rotation * HALF_PI); image(playerImg, -w/2, -h/2, w,h); popMatrix(); update();} else {screen = 'g';} }
+  void display() {if (!dead) {
+                      pushMatrix(); 
+                    translate(x+w/2,y+h/2); 
+                  rotate(rotation * HALF_PI); 
+                image(playerImg, -w/2, -h/2, w,h); 
+              popMatrix(); 
+            update();
+          } else {
+         screen = 'g';
+        }
+      }
   
 
   // this function is used in move, it is simply to assign a location on the grid to check, and then checking it using a function in GameMap, 
   void collision(float nx, float ny) {
-  
+        
         // these variables decide where to check, right now it currently checks aorund the area of the tank.
         
          // is middle top of tank                    || is middle bottom
