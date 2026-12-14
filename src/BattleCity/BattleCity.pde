@@ -129,6 +129,7 @@ void keyReleased() {
 void drawStart() {
   text("Press SPACE to start", 30, 50);
   text("Controls: Arrow Keys, Space, R", 30, 100);
+  text("Created in the Prossesing envirement 2026", 30, 450);
 }
 
 void drawPlay() {
