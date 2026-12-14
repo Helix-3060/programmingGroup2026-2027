@@ -7,7 +7,7 @@
 final int GRID_ROWS = 13;  final int GRID_COLS = 13; 
             final int TILE_SIZE = 30; 
 
-int time = 10;
+int time = 60;
 int playStartedAt;
 int ellapsed;
 int secondsLeft;
