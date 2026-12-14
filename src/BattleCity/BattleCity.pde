@@ -107,6 +107,19 @@ void keyPressed() {
   if (keyCode == DOWN) {keyDown = true;}
   if (keyCode == LEFT) {keyLeft = true;}
   if (keyCode == RIGHT) {keyRight = true;}
+  
+  if (screen == 'p' && key == 1) {currentLevel = 1;}
+  if (screen == 'p' && key == 2) {currentLevel = 2;}
+  if (screen == 'p' && key == 3) {currentLevel = 3;}
+  if (screen == 'p' && key == 4) {currentLevel = 4;}
+  if (screen == 'p' && key == 5) {currentLevel = 5;}
+  if (screen == 'p' && key == 6) {currentLevel = 6;}
+  if (screen == 'p' && key == 7) {currentLevel = 7;}
+  if (screen == 'p' && key == 8) {currentLevel = 8;}
+  if (screen == 'p' && key == 9) {currentLevel = 9;}
+  if (screen == 'p' && key == 0) {currentLevel = 0;}
+
+  
 
 //stephen--------
 // this lets the class switch whitch screen via a key update thing
