@@ -64,7 +64,9 @@ void setup() {
   timer = new Timer(time);
   
   
+if (platform == WINDOWS) {
   MultiChannel.usePortAudio();
+}
 
 music = new SoundFile(this, "BGM.mp3");
 music.amp(1);
