@@ -143,6 +143,7 @@ void drawScorePanel() {
 void drawGameOver() {
   text("Game Over. Final score: " + score, 30, 50);
   text("Time: " + timer.getPassedTime()/1000, 30, 120);
+  text("Press R to Restart...", 30, 180);
   image(endScreen, 225, 225, 250, 250);
 }
 
