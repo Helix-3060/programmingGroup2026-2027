@@ -111,7 +111,8 @@ class Tank {
            
            
           // this is for debugging. It was for knowing where it is checking, 
-          
+         
+          /*
           stroke(1);
           //middles
             // top
@@ -135,6 +136,7 @@ class Tank {
               
             // bottom right
               ellipse(nx+w-1, ny+h-1, 10, 10);
+          */
           
           // now that we have positions to check, we can check them, using the function getTile()
             // top                            and bottom                                of tank.
