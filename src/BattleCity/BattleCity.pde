@@ -149,4 +149,5 @@ void drawGameOver() {
 
 void drawWin() {
   text("You win! Final score: " + score, 30, 50);
+  text("Press R to Restart...", 30, 120);
 }
