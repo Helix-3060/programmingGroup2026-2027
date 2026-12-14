@@ -3,6 +3,8 @@
 //stephen ---------------
 //Lucas（for Adaptability with enemytank.pde and music)-----------------------
 
+import processing.sound.*;
+SoundFile music;
 
 final int GRID_ROWS = 13;  final int GRID_COLS = 13; 
             final int TILE_SIZE = 30; 
@@ -11,6 +13,7 @@ int time = 60;
 int playStartedAt;
 int ellapsed;
 int secondsLeft;
+
 
 // Game States (all are not being used right now)
 
@@ -59,6 +62,14 @@ void setup() {
   enemy = new EnemyTank(1, 1);
   timer = new Timer(10);
   timer = new Timer(time);
+  
+  
+  MultiChannel.usePortAudio();
+
+music = new SoundFile(this, "BGM.mp3");
+music.amp(1);
+music.loop();
+
 
 }
 
@@ -128,8 +139,7 @@ void keyReleased() {
 // stephen made this. bradley added some things
 void drawStart() {
   text("Press SPACE to start", 30, 50);
-  text("Controls: Arrow Keys, Space, R", 30, 100);
-  text("Created in the Prossesing envirement 2026", 30, 450);
+  text("Controls: Arrow Keys, Space, R", 30, 50);
 }
 
 void drawPlay() {
