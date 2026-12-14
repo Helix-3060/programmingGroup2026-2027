@@ -2,8 +2,8 @@
 // Bradley
 //stephen ---------------
 //Lucas（for Adaptability with enemytank.pde and music)-----------------------
-import processing.sound.*;
-SoundFile music;
+
+
 final int GRID_ROWS = 13;  final int GRID_COLS = 13; 
             final int TILE_SIZE = 30; 
 
@@ -52,11 +52,7 @@ void setup() {
   enemyBasicImg = loadImage("EnemyBasicTank.png");
   endScreen = loadImage("RoughUI.png");
 
-MultiChannel.usePortAudio();
 
-music = new SoundFile(this, "C:/Users/lucas/Downloads/BattleCity (1)/BattleCity/kissan4-pixel-paradise-358340.mp3");
-music.amp(1);
-music.loop();
 
   map = new GameMap();
   player = new Tank(4, 12);
