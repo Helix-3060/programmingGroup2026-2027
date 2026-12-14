@@ -69,9 +69,6 @@ if (platform == WINDOWS) {
 }
 
 music = new SoundFile(this, "BGM.mp3");
-music.amp(1);
-music.loop();
-
 
 }
 
@@ -141,7 +138,10 @@ void keyReleased() {
 // stephen made this. bradley added some things
 void drawStart() {
   text("Press SPACE to start", 30, 50);
-  text("Controls: Arrow Keys, Space, R", 30, 50);
+  text("Controls: Arrow Keys, Space, R", 30, 100);
+  text("made with the prossesing envierment", 30, 450);
+  tint(255, 78);
+  image(endScreen, 225, 225, 250, 250);
 }
 
 void drawPlay() {
