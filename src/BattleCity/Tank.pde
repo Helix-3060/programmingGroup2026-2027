@@ -86,7 +86,7 @@ class Tank {
   
   boolean solid(int t) {if (t == 1 || t == 2 || t == 3 || t == 5) {return true;} else {return false;}}
   
-  void shooting() {if (bullet == null || !bullet.active) {println("null"); bullet = new Bullet(x + w/2, y + h/2, rotation);}
+  void shooting() {if (bullet == null || !bullet.active) {println("null"); bullet = new Bullet(x + w/2, y + h/2, rotation);} // lucas HERE IT IS
                    
                  }
   
