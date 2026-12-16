@@ -10,8 +10,8 @@ class Bullet {
     x = startX;
     y = startY;
     dir = startDir;
-
   }
+
 
   void fire() {
     if (!active) return;
@@ -23,7 +23,14 @@ class Bullet {
     int col = floor(x / TILE_SIZE);
     int row = floor(y / TILE_SIZE);
     int currentTile = map.getTile(col, row);
-
+    
+    if (enemy != null && !enemy.dead && hitsTank(enemy.x, enemy.y, enemy.w, enemy.h)) {
+      active = false;
+      score += 10;
+      enemy.dead = true;
+      return;
+    }
+    
     if (currentTile == 1 || currentTile == 4) {
       map.setTile(col, row, 0);
       active = false;
@@ -33,6 +40,8 @@ class Bullet {
       active = false;
       screen = 'g';
     }
+
+
   }
 
   void display() {
@@ -44,5 +53,8 @@ class Bullet {
     } else {
       ellipse(x, y, 12, 6);
     }
+  }
+  boolean hitsTank(float tx, float ty, float tw, float th) {
+    return (x > tx && x < tx + tw && y > ty && y < ty + th);
   }
 }
