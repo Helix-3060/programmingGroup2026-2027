@@ -123,7 +123,7 @@ void keyPressed() {
 
 //stephen--------
 // this lets the class switch whitch screen via a key update thing
-    if (screen == 's' && key == ' ') {
+    if (screen == 's' && key == ENTER) {
       screen = 'p';
        map.maps();
        playStartedAt = millis();
@@ -152,7 +152,7 @@ void keyReleased() {
 
 // stephen made this. bradley added some things
 void drawStart() {
-  text("Press SPACE to start", 30, 50);
+  text("Press ENTER to start", 30, 50);
   text("Controls: Arrow Keys, Space, R", 30, 100);
   text("made with the prossesing envierment", 30, 450);
   image(endScreen, 200, 150, 250, 250);
