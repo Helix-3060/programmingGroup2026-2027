@@ -59,7 +59,7 @@ void setup() {
 
   map = new GameMap();
   player = new Tank(4, 12);
-  enemy = new EnemyTank(1, 1);
+  enemy = new EnemyTank(0, 0);
   timer = new Timer(10);
   timer = new Timer(time);
 
@@ -108,16 +108,16 @@ void keyPressed() {
   if (keyCode == LEFT) {keyLeft = true;}
   if (keyCode == RIGHT) {keyRight = true;}
   
-  if (screen == 'p' && key == 1) {currentLevel = 1;}
-  if (screen == 'p' && key == 2) {currentLevel = 2;}
-  if (screen == 'p' && key == 3) {currentLevel = 3;}
-  if (screen == 'p' && key == 4) {currentLevel = 4;}
-  if (screen == 'p' && key == 5) {currentLevel = 5;}
-  if (screen == 'p' && key == 6) {currentLevel = 6;}
-  if (screen == 'p' && key == 7) {currentLevel = 7;}
-  if (screen == 'p' && key == 8) {currentLevel = 8;}
-  if (screen == 'p' && key == 9) {currentLevel = 9;}
-  if (screen == 'p' && key == 0) {currentLevel = 0;}
+  if (screen == 'p' && key == '1') {currentLevel = 1; map = new GameMap(); map.maps(); player = new Tank(4, 12); enemy = new EnemyTank(0, 0);}
+  if (screen == 'p' && key == '2') {currentLevel = 2; map = new GameMap(); map.maps(); player = new Tank(4, 12); enemy = new EnemyTank(0, 0);}
+  if (screen == 'p' && key == '3') {currentLevel = 3; map = new GameMap(); map.maps(); player = new Tank(4, 12); enemy = new EnemyTank(0, 0);}
+  if (screen == 'p' && key == '4') {currentLevel = 4; map = new GameMap(); map.maps(); player = new Tank(4, 12); enemy = new EnemyTank(0, 0);}
+  if (screen == 'p' && key == '5') {currentLevel = 5; map = new GameMap(); map.maps(); player = new Tank(4, 12); enemy = new EnemyTank(0, 0);}
+  if (screen == 'p' && key == '6') {currentLevel = 6; map = new GameMap(); map.maps(); player = new Tank(4, 12); enemy = new EnemyTank(0, 0);}
+  if (screen == 'p' && key == '7') {currentLevel = 7; map = new GameMap(); map.maps(); player = new Tank(4, 12); enemy = new EnemyTank(0, 0);}
+  if (screen == 'p' && key == '8') {currentLevel = 8; map = new GameMap(); map.maps(); player = new Tank(4, 12); enemy = new EnemyTank(0, 0);}
+  if (screen == 'p' && key == '9') {currentLevel = 9; map = new GameMap(); map.maps(); player = new Tank(4, 12); enemy = new EnemyTank(0, 0);}
+  if (screen == 'p' && key == '0') {currentLevel = 10; map = new GameMap(); map.maps(); player = new Tank(4, 12); enemy = new EnemyTank(0, 0);}
 
   
 
@@ -136,7 +136,7 @@ void keyPressed() {
         map = new GameMap(); // this
         map.maps();
         player = new Tank(4, 12); // and this
-        enemy = new EnemyTank(1, 1); // lucas added this
+        enemy = new EnemyTank(0, 0); // lucas added this
         
         timer = new Timer(time);
         timer.start();
