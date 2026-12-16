@@ -1,5 +1,6 @@
 //lucas
 class EnemyTank extends Tank {
+  
   int dir = 2;
 
   EnemyTank(float x, float y) {
@@ -8,6 +9,7 @@ class EnemyTank extends Tank {
   }
 
   void update() {
+    if (dead) return;
     if (frameCount % 60 == 0) {
       if (abs(player.x - x) > abs(player.y - y)) {
         if (player.x > x) dir = 1;
@@ -32,6 +34,7 @@ class EnemyTank extends Tank {
   }
 
   void display() {
+    if (dead) return;
     pushMatrix();
     translate(x + w/2, y + h/2);
     rotate(dir * HALF_PI);
