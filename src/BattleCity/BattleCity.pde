@@ -153,7 +153,7 @@ void keyReleased() {
 // stephen made this. bradley added some things
 void drawStart() {
   text("Press ENTER to start", 30, 50);
-  text("Controls: Arrow Keys, Space, R", 30, 100);
+  text("Controls: Arrow Keys, Space, R, Number Pad", 30, 100);
   text("made with the prossesing envierment", 30, 450);
   image(endScreen, 200, 150, 250, 250);
 }
